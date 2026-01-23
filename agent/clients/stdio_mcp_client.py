@@ -40,7 +40,7 @@ class StdioMCPClient:
         # 2. Set `self._stdio_context` as `stdio_client(server_params)`
         self._stdio_context = stdio_client(server_params)
         # 3. Create `read_stream, write_stream, _` variables from result if execution of `await self._stdio_context.__aenter__()`
-        read_stream, write_stream, _ = await self._stdio_context.__aenter__()
+        read_stream, write_stream = await self._stdio_context.__aenter__()
         # 4. Set `self._session_context` as `ClientSession(read_stream, write_stream)`
         self._session_context = ClientSession(read_stream, write_stream)
         # 5. Set `self.session: ClientSession` as `await self._session_context.__aenter__()`
